@@ -5,24 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#eee4d2">
-<title>Una carta para ti · IG & JL</title>
+<title>Una carta para ti · IG &amp; JL</title>
 <style>
 :root{--gold:#b78b4d;--gold2:#e2c58a;--ink:#30251d;--paper:#f5eedf}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 50% 25%,#fffaf0,#e8ddca 70%,#d8c8ae);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
 main{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
 .scene{width:min(680px,100%);text-align:center}
-.eyebrow{letter-spacing:.24em;text-transform:uppercase;font:11px/1.6 Arial,sans-serif;color:#80613a;margin-bottom:20px}
+.eyebrow{letter-spacing:.045em;text-transform:none;font:clamp(15px,3.6vw,19px)/1.55 Georgia,serif;color:#80613a;margin:0 auto 20px;max-width:590px;padding:0 8px}
 .envelope-wrap{perspective:1200px;margin:0 auto 18px;width:min(440px,92vw);height:290px;position:relative;cursor:pointer}
 .envelope{position:absolute;inset:28px 0 0;background:linear-gradient(145deg,#e4d0aa,#b58b50);border:1px solid #9e743e;border-radius:7px;box-shadow:0 22px 45px #5b442533;overflow:hidden}
 .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.6%,#f2dfb9 50%,transparent 50.6%),linear-gradient(-32deg,transparent 49.6%,#c49a5c 50%,transparent 50.6%);opacity:.9}
 .flap{position:absolute;z-index:2;top:28px;left:0;width:100%;height:190px;transform-origin:top;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(145deg,#f0dfbd,#c59a5b);filter:drop-shadow(0 4px 3px #60452244);transition:transform 1.15s cubic-bezier(.2,.75,.2,1),z-index .1s 0.6s}
-.seal{position:absolute;z-index:4;left:50%;top:132px;transform:translateX(-50%);width:104px;height:104px;border-radius:50%;display:grid;place-items:center;color:#4b321b;background:radial-gradient(circle at 35% 28%,#fff0c8,#c69a55 58%,#8e632e);border:2px solid #f4dfb2;box-shadow:0 4px 13px #53381955,inset 0 0 0 5px #d8b777;transition:opacity .45s,transform .6s}
-.seal:before{content:"";position:absolute;inset:9px;border:1px solid #765027;border-radius:50%}
-.seal span{font-size:19px;line-height:1.1;z-index:1}
-.seal b{display:block;font-size:10px;letter-spacing:.08em}
+.seal{position:absolute;z-index:4;left:50%;top:51%;transform:translate(-50%,-50%);width:190px;height:175px;display:grid;place-items:center;transition:opacity .45s,transform .6s;pointer-events:none}
+.seal img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 5px #38220c55)}
 .envelope.open .flap{transform:rotateX(180deg);z-index:0}
-.envelope.open .seal{opacity:0;transform:translateX(-50%) scale(.5) rotate(-25deg);pointer-events:none}
+.envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-12deg)}
 .envelope.open{box-shadow:0 26px 55px #5b442544}
 .hint{font:12px Arial,sans-serif;letter-spacing:.08em;color:#795c37}
 .content{display:none;text-align:center;animation:fade .8s ease both}
@@ -42,20 +40,20 @@ button:active{transform:translateY(1px)}
 .heart{color:#a94b43}
 footer{margin-top:36px;font:10px Arial,sans-serif;letter-spacing:.18em;color:#99866a}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:520px){.envelope-wrap{height:260px}.seal{width:165px;height:152px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <main>
 <div class="scene">
-  <div class="eyebrow">Una pequeña sorpresa</div>
+  <div class="eyebrow">«Tú y yo tenemos un amor pendiente, pero vamos a llamarlo café, que da menos miedo»</div>
   <div class="envelope-wrap" id="envelopeWrap" role="button" tabindex="0" aria-label="Abrir el sobre">
     <div class="envelope" id="envelope"></div>
     <div class="flap"></div>
-    <div class="seal"><span>IG &amp; JL<b>♥</b></span></div>
+    <div class="seal"><img src="sello-ig-jl.png" alt="Sello dorado ornamental con las iniciales IG y JL"></div>
   </div>
   <div class="hint" id="hint">Toca el sello para abrir</div>
-
   <section class="content" id="content">
     <h1 class="section-title">Para mi corazón</h1>
     <p class="sub">Una carta escrita con todo mi amor.</p>
