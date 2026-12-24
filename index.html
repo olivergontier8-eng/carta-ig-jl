@@ -33,11 +33,14 @@ main{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
 .reveal-frame img{display:block;width:100%;height:auto}
 .reveal-frame .cover{position:absolute;inset:0;background:linear-gradient(135deg,#f2e5ca,#caa56c 55%,#f5e9d0);clip-path:inset(0 0 0 0);transition:clip-path 4.5s cubic-bezier(.2,.65,.25,1)}
 .reveal-frame.revealing .cover{clip-path:inset(0 0 0 100%)}
-.reveal-frame .cover:after{content:"";position:absolute;top:0;bottom:0;left:0;width:4px;background:#fff8dc;box-shadow:0 0 22px 8px #fff1c6;opacity:.9}.reveal-frame.revealing .cover:after{animation:goldSweep 4.5s cubic-bezier(.2,.65,.25,1) forwards}@keyframes goldSweep{from{transform:translateX(0)}to{transform:translateX(100vw)}}
+.reveal-frame .cover:after{content:"";position:absolute;top:0;bottom:0;left:0;width:4px;background:#fff8dc;box-shadow:0 0 22px 8px #fff1c6;opacity:.9}
+.reveal-frame.revealing .cover:after{animation:goldSweep 4.5s cubic-bezier(.2,.65,.25,1) forwards}
+@keyframes goldSweep{from{transform:translateX(0)}to{transform:translateX(100vw)}}
 button{border:1px solid #a77d43;background:linear-gradient(135deg,#f5e4bd,#c39a5d);color:#3d2b18;padding:14px 25px;border-radius:999px;font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 7px 18px #62451f22}
 button:active{transform:translateY(1px)}
 .final{font-size:clamp(25px,6vw,42px);color:#91652e;margin:30px 0 10px}
 .heart{color:#a94b43}.replay{display:block;margin:18px auto 0;background:transparent;border:1px solid #b78b4d;box-shadow:none;color:#78552d}
+.sound-toggle{position:fixed;right:14px;top:14px;z-index:10;padding:10px 14px;background:#fffaf0dd;backdrop-filter:blur(8px);box-shadow:0 4px 14px #62451f18;font-size:11px;letter-spacing:.06em}
 footer{margin-top:36px;font:10px Arial,sans-serif;letter-spacing:.18em;color:#99866a}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(max-width:520px){.envelope-wrap{height:260px}.seal{width:148px;height:137px}}
@@ -45,28 +48,21 @@ footer{margin-top:36px;font:10px Arial,sans-serif;letter-spacing:.18em;color:#99
 </style>
 </head>
 <body>
+<button class="sound-toggle" id="soundToggle" aria-label="Silenciar sonido">♫ Sonido activado</button>
+<audio id="mainSong" src="cancion-principal.mp3" preload="auto" loop></audio>
 <main>
 <div class="scene">
   <div class="eyebrow">«Tú y yo tenemos un amor pendiente, pero vamos a llamarlo café, que da menos miedo»</div>
   <div class="envelope-wrap" id="envelopeWrap" role="button" tabindex="0" aria-label="Abrir el sobre">
-    <div class="envelope" id="envelope"></div>
-    <div class="flap"></div>
+    <div class="envelope" id="envelope"></div><div class="flap"></div>
     <div class="seal"><img src="sello-ig-jl.png" alt="Sello dorado ornamental con las iniciales IG y JL"></div>
   </div>
   <div class="hint" id="hint">Toca el sello para abrir</div>
   <section class="content" id="content">
-    <h1 class="section-title">Para mi corazón</h1>
-    <p class="sub">Una carta escrita con todo mi amor.</p>
-    <div class="letter" aria-label="Carta completa">
-      <img src="carta-1.jpg" alt="Primera parte de la carta">
-      <img src="carta-2.jpg" alt="Segunda parte de la carta">
-    </div>
-    <h2 class="section-title">Y todavía hay algo más…</h2>
-    <p class="sub">¿Recuerdas que te prometí un dibujo?</p>
-    <div class="reveal-frame" id="revealFrame">
-      <img src="ilustracion.jpg" alt="Ilustración hecha a mano dentro de una esfera navideña">
-      <div class="cover"></div>
-    </div>
+    <h1 class="section-title">Para mi corazón</h1><p class="sub">Una carta escrita con todo mi amor.</p>
+    <div class="letter" aria-label="Carta completa"><img src="carta-1.jpg" alt="Primera parte de la carta"><img src="carta-2.jpg" alt="Segunda parte de la carta"></div>
+    <h2 class="section-title">Y todavía hay algo más…</h2><p class="sub">¿Recuerdas que te prometí un dibujo?</p>
+    <div class="reveal-frame" id="revealFrame"><img src="ilustracion.jpg" alt="Ilustración hecha a mano dentro de una esfera navideña"><div class="cover"></div></div>
     <button id="revealButton">Descubrir mi regalo</button>
     <div class="final" id="final" hidden>Te amo 3 millones <span class="heart">♥</span></div>
     <button class="replay" id="replayButton" hidden>Volver a vivirlo ♥</button>
@@ -75,25 +71,22 @@ footer{margin-top:36px;font:10px Arial,sans-serif;letter-spacing:.18em;color:#99
 </div>
 </main>
 <script>
-const wrap=document.getElementById('envelopeWrap');
-const env=document.getElementById('envelope');
-const content=document.getElementById('content');
-const hint=document.getElementById('hint');
-function openLetter(){
-  if(env.classList.contains('open')) return;
-  env.classList.add('open');
-  hint.textContent='Con cariño, para ti';
-  setTimeout(()=>{wrap.style.display='none';hint.style.display='none';content.classList.add('show');},1050);
-}
-wrap.addEventListener('click',openLetter);
-wrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
-document.getElementById('revealButton').addEventListener('click',()=>{
-  const frame=document.getElementById('revealFrame');
-  frame.classList.add('revealing');
-  document.getElementById('revealButton').disabled=true;
-  document.getElementById('revealButton').textContent='Con todo mi amor';
-  setTimeout(()=>{document.getElementById('final').hidden=false;document.getElementById('replayButton').hidden=false;},4600);
-});
+const wrap=document.getElementById('envelopeWrap'), env=document.getElementById('envelope');
+const content=document.getElementById('content'), hint=document.getElementById('hint');
+const song=document.getElementById('mainSong'), soundToggle=document.getElementById('soundToggle');
+let soundOn=true, audioCtx=null, pianoTimer=null;
+function audio(){if(!audioCtx){const Ctx=window.AudioContext||window.webkitAudioContext;if(Ctx)audioCtx=new Ctx();}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
+function tone(freq,duration=.35,volume=.035,type='sine',when=0){const c=audio();if(!c||!soundOn)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+when;o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+duration+.04);}
+function clickSound(){tone(720,.055,.055,'triangle');tone(1040,.08,.025,'sine',.035);}
+function pianoPhrase(){[523.25,659.25,783.99,659.25].forEach((f,i)=>tone(f,1.15,.012,'sine',i*.72));}
+function startPiano(){if(pianoTimer||!soundOn)return;pianoPhrase();pianoTimer=setInterval(pianoPhrase,5200);}
+function stopPiano(){if(pianoTimer){clearInterval(pianoTimer);pianoTimer=null;}}
+function whoosh(){const c=audio();if(!c||!soundOn)return;const len=1.7,n=Math.floor(c.sampleRate*len),buffer=c.createBuffer(1,n,c.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*(1-i/n);const src=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain();src.buffer=buffer;filter.type='lowpass';filter.frequency.setValueAtTime(450,c.currentTime);filter.frequency.exponentialRampToValueAtTime(4200,c.currentTime+1.45);gain.gain.setValueAtTime(.0001,c.currentTime);gain.gain.linearRampToValueAtTime(.12,c.currentTime+.25);gain.gain.exponentialRampToValueAtTime(.0001,c.currentTime+len);src.connect(filter);filter.connect(gain);gain.connect(c.destination);src.start();}
+function surprise(){[659.25,830.61,987.77,1318.51].forEach((f,i)=>tone(f,1.25,.035,'sine',i*.13));}
+function openLetter(){if(env.classList.contains('open'))return;audio();clickSound();env.classList.add('open');hint.textContent='Con cariño, para ti';song.volume=.48;song.play().catch(()=>{hint.textContent='Toca una vez más para escuchar la canción';});startPiano();setTimeout(()=>{wrap.style.display='none';hint.style.display='none';content.classList.add('show');},1050);}
+wrap.addEventListener('click',openLetter);wrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+soundToggle.addEventListener('click',()=>{soundOn=!soundOn;if(soundOn){soundToggle.textContent='♫ Sonido activado';audio();if(env.classList.contains('open')){song.play().catch(()=>{});startPiano();}}else{soundToggle.textContent='♫ Sonido apagado';song.pause();stopPiano();}});
+document.getElementById('revealButton').addEventListener('click',()=>{const frame=document.getElementById('revealFrame');whoosh();frame.classList.add('revealing');document.getElementById('revealButton').disabled=true;document.getElementById('revealButton').textContent='Con todo mi amor';setTimeout(()=>{document.getElementById('final').hidden=false;document.getElementById('replayButton').hidden=false;surprise();},4600);});
 document.getElementById('replayButton').addEventListener('click',()=>window.location.reload());
 </script>
 </body>
