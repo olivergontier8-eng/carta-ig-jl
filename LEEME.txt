@@ -1,0 +1,8 @@
+Sorpresa IG & JL
+
+Sitio estático listo para publicar en Vercel.
+Contenido: index.html y assets/ (dos páginas de la carta y la ilustración original).
+
+Para publicarlo: importa/sube esta carpeta como proyecto estático en Vercel. No requiere build command; el archivo de entrada es index.html.
+
+Privacidad: el sitio incluye noindex/nofollow, pero eso no es control de acceso. Cualquiera con el enlace puede abrirlo y reenviarlo.
